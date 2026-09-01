@@ -968,7 +968,10 @@ Random Forests
 In random forests (see :class:`RandomForestClassifier` and
 :class:`RandomForestRegressor` classes), each tree in the ensemble is built
 from a sample drawn with replacement (i.e., a bootstrap sample) from the
-training set.
+training set. When ``sample_weight`` is provided, it affects the bootstrap
+sampling; consequently, tree-level criteria such as ``min_impurity_decrease``
+use the weights of the bootstrapped sample seen by that tree, which may differ
+from the original ``sample_weight`` values.
 
 During the construction of each tree in the forest, a random subset of the
 features is considered. The size of this subset is controlled by the
